@@ -1,0 +1,29 @@
+{
+  "name": "@zhuang1954dev/markdown",
+  "version": "0.1.0",
+  "description": "Markdown 與文件結構互轉，保留原文與位置",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "tsc && npm run clean && tsc -p tsconfig.build.json",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
