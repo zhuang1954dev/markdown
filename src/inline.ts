@@ -1,6 +1,6 @@
-import { findFormulas, maskFormulas, unescapeDollars } from './formula'
-import { findImage, findTarget } from './syntax'
-import type { FormulaRange, Inline, MarkdownOptions, ParseInline } from './types'
+import { findFormulas, maskFormulas, unescapeDollars } from './formula.js'
+import { findImage, findTarget } from './syntax.js'
+import type { FormulaRange, Inline, MarkdownOptions, ParseInline } from './types.js'
 
 const ESCAPABLE = new Set(['\\', '*', '~', '`', '[', ']', '(', ')', '>'])
 const isSpace = (c: string | undefined) => c === undefined || /\s/.test(c)

@@ -1,5 +1,5 @@
-import { findImage, mapOutsideCode } from './syntax'
-import type { FormulaRange, MarkdownOptions } from './types'
+import { findImage, mapOutsideCode } from './syntax.js'
+import type { FormulaRange, MarkdownOptions } from './types.js'
 
 type ScanOptions = Pick<MarkdownOptions, 'image'>
 

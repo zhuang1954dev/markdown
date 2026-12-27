@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { findTables, parseMarkdown, parseTableCell, stringifyMarkdown } from './index'
-import type { MarkdownOptions } from './index'
+import { findTables, parseMarkdown, parseTableCell, stringifyMarkdown } from './index.js'
+import type { MarkdownOptions } from './index.js'
 
 const enabled: MarkdownOptions = { table: true, strikethrough: true }
 

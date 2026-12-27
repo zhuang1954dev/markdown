@@ -1,7 +1,7 @@
-import { escapeDollars } from './formula'
-import { closesFence, escapeLine, mapOutsideCode } from './syntax'
-import { tableLines } from './table'
-import type { Block, CodeBlock, MarkdownOptions, StringifyMarkdown } from './types'
+import { escapeDollars } from './formula.js'
+import { closesFence, escapeLine, mapOutsideCode } from './syntax.js'
+import { tableLines } from './table.js'
+import type { Block, CodeBlock, MarkdownOptions, StringifyMarkdown } from './types.js'
 
 const trimmedLines = (source: string, options: MarkdownOptions) =>
   (options.formula ? escapeDollars(source, options) : source).split('\n').map((line) => line.trim())

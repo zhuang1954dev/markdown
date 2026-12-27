@@ -1,7 +1,7 @@
-import { parseInlineContent, prepareSource } from './inline'
-import { closesFence, openFence, unescapeLine } from './syntax'
-import { addRow, openTable } from './table'
-import type { Block, CodeBlock, Heading, InlineContent, List, MarkdownOptions, Paragraph, ParseMarkdown, Quote, Table } from './types'
+import { parseInlineContent, prepareSource } from './inline.js'
+import { closesFence, openFence, unescapeLine } from './syntax.js'
+import { addRow, openTable } from './table.js'
+import type { Block, CodeBlock, Heading, InlineContent, List, MarkdownOptions, Paragraph, ParseMarkdown, Quote, Table } from './types.js'
 
 const HEADING = /^(#{1,6})(?:[ \t]+(.*))?$/
 const LIST_ITEM = /^([-*+]|\d{1,9}[.)])(?:[ \t]+(.*))?$/

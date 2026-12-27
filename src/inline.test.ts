@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { parseInline, parseMarkdown } from './index'
-import type { Inline, MarkdownOptions } from './index'
+import { parseInline, parseMarkdown } from './index.js'
+import type { Inline, MarkdownOptions } from './index.js'
 
 /** 片段的簡短寫法：文字只留內容，其他為 [種類, 內容] */
 const brief = (node: Inline): unknown => {

@@ -1,6 +1,6 @@
-import { findFormulas, maskFormulas } from './formula'
-import { parseInlineContent } from './inline'
-import type { CellRange, Inline, InlineContent, MarkdownOptions, ParseInline, Table, TableAlign, TableRange } from './types'
+import { findFormulas, maskFormulas } from './formula.js'
+import { parseInlineContent } from './inline.js'
+import type { CellRange, Inline, InlineContent, MarkdownOptions, ParseInline, Table, TableAlign, TableRange } from './types.js'
 
 /** 依 `|` 切成儲存格（`\|` 與公式中的 `|` 不切）；行首、行尾的 `|` 只是外框。沒有 `|` 時為 null */
 function splitCells(line: string, options: MarkdownOptions): CellRange[] | null {

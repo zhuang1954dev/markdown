@@ -1,4 +1,4 @@
-import type { CodePart, Inline } from './types'
+import type { CodePart, Inline } from './types.js'
 
 /** 開頭記號行：行首的 ` 或 ~（3 個以上）與語言名稱；` 的語言名稱中不能再有 `。不是開頭記號行時為 null */
 export function openFence(line: string): { fence: string; language: string } | null {

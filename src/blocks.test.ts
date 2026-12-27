@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { parseMarkdown, splitCodeBlocks, stringifyMarkdown } from './index'
-import type { Block } from './index'
+import { parseMarkdown, splitCodeBlocks, stringifyMarkdown } from './index.js'
+import type { Block } from './index.js'
 
 /** 區塊的簡短寫法：文字區塊只留原文 */
 const brief = (block: Block): unknown => {

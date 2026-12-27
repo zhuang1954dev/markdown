@@ -1,9 +1,9 @@
-export { findFormulas } from './formula'
-export { parseInline } from './inline'
-export { parseMarkdown } from './parse'
-export { stringifyMarkdown } from './stringify'
-export { splitCodeBlocks } from './syntax'
-export { findTables, parseTableCell } from './table'
+export { findFormulas } from './formula.js'
+export { parseInline } from './inline.js'
+export { parseMarkdown } from './parse.js'
+export { stringifyMarkdown } from './stringify.js'
+export { splitCodeBlocks } from './syntax.js'
+export { findTables, parseTableCell } from './table.js'
 export type {
   Block,
   CellRange,
@@ -26,4 +26,4 @@ export type {
   Table,
   TableAlign,
   TableRange,
-} from './types'
+} from './types.js'

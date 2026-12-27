@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { findFormulas, parseInline, parseMarkdown, stringifyMarkdown } from './index'
-import type { Inline, MarkdownOptions } from './index'
+import { findFormulas, parseInline, parseMarkdown, stringifyMarkdown } from './index.js'
+import type { Inline, MarkdownOptions } from './index.js'
 
 const brief = (node: Inline): unknown => {
   if (node.type === 'text') return node.text
