@@ -121,7 +121,7 @@ export interface MarkdownOptions {
   isLink?: (target: string) => boolean
   /** 公式 $...$、\(...\)、$$...$$、\[...\]，輸出時文字中的 $ 寫成 \$；預設 false */
   formula?: boolean
-  /** 解析前先把程式碼區塊以外的 \$ 換成 $（source 也是換過的內容），只在 formula 啟用時有作用；預設 false */
+  /** 解析前先以 resolveEscapedDollars 處理（source 也是處理過的內容）：成為公式記號的 \$ 換成 $，公式內 \ 後接標點拿掉一個 \；只在 formula 啟用時有作用；預設 false */
   escapedDollarAsFormula?: boolean
   /** GFM 表格；預設 false */
   table?: boolean

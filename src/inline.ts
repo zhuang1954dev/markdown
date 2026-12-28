@@ -1,4 +1,4 @@
-import { findFormulas, maskFormulas, unescapeDollars } from './formula.js'
+import { findFormulas, maskFormulas, resolveEscapedDollars } from './formula.js'
 import { findImage, findTarget } from './syntax.js'
 import type { FormulaRange, Inline, MarkdownOptions, ParseInline } from './types.js'
 
@@ -159,9 +159,9 @@ export function parseInlineContent(source: string, options: MarkdownOptions): In
   return parseRange({ source, text, formulas: byStart, options, unclosed: new Map() }, 0, source.length, false)
 }
 
-/** 啟用 escapedDollarAsFormula 時，先把 \$ 換成 $ */
+/** 啟用 escapedDollarAsFormula 時，先以 resolveEscapedDollars 處理 */
 export const prepareSource = (text: string, { formula, escapedDollarAsFormula }: MarkdownOptions): string =>
-  formula && escapedDollarAsFormula ? unescapeDollars(text) : text
+  formula && escapedDollarAsFormula ? resolveEscapedDollars(text) : text
 
 /**
  * 解析行內語法：**粗體**、*斜體*、`程式碼`、[文字](網址)、![替代文字](路徑)，擴充 ~~刪除線~~ 與公式。

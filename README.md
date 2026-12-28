@@ -43,13 +43,14 @@ parseInline('**重要** 事項').inline
 | `findTables(text, options)` | 找出表格與各儲存格的位置；不判斷程式碼區塊，先用 `splitCodeBlocks` 切開 |
 | `parseTableCell(source, options)` | 解析儲存格的行內語法，跳脫的直線去掉反斜線 |
 | `findFormulas(text, options)` | 找出公式的位置；不判斷程式碼區塊與行內程式碼 |
+| `resolveEscapedDollars(text)` | 整段跳脫的內容（例如 AI 對話複製的文字）：程式碼區塊以外，成為公式記號的 `\$` 換成 `$`，公式內 `\` 後接標點拿掉一個 `\`；沒有配對的 `\$` 保留 |
 
 ## 選項
 
 | 選項 | 預設 | 作用 |
 |---|---|---|
 | `formula` | `false` | 解析公式 `$...$`、`\(...\)`、`$$...$$`、`\[...\]`；輸出時文字中的 `$` 寫成 `\$` |
-| `escapedDollarAsFormula` | `false` | 解析前先把程式碼區塊以外的 `\$` 換成 `$`，需同時啟用 `formula` |
+| `escapedDollarAsFormula` | `false` | 解析前先以 `resolveEscapedDollars` 處理，需同時啟用 `formula`；例：`跳脫成 \$（例如 \$Y\<C\$` 為文字「跳脫成 $（例如 」與公式 `Y<C`，`價格 \$5 到 \$10` 仍是文字 |
 | `table` | `false` | 解析 GFM 表格 |
 | `strikethrough` | `false` | 解析 `~~刪除線~~` |
 | `image` | `true` | 解析圖片；`false` 時 `![` 是一般文字 |
