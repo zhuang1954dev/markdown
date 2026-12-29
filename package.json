@@ -1,6 +1,6 @@
 {
   "name": "@zhuang1954dev/markdown",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Markdown 與文件結構互轉，保留原文與位置",
   "private": true,
   "type": "module",

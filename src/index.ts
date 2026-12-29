@@ -1,4 +1,4 @@
-export { findFormulas } from './formula.js'
+export { findFormulas, resolveEscapedDollars } from './formula.js'
 export { parseInline } from './inline.js'
 export { parseMarkdown } from './parse.js'
 export { stringifyMarkdown } from './stringify.js'

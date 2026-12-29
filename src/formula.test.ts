@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findFormulas, parseInline, parseMarkdown, stringifyMarkdown } from './index.js'
+import { findFormulas, parseInline, parseMarkdown, resolveEscapedDollars, stringifyMarkdown } from './index.js'
 import type { Inline, MarkdownOptions } from './index.js'
 
 const brief = (node: Inline): unknown => {
@@ -82,10 +82,23 @@ describe('輸出公式', () => {
 describe('把 \\$ 當成公式記號', () => {
   const options = { formula: true, escapedDollarAsFormula: true }
 
-  it('先換成 $ 再判斷', () => {
+  it('成為公式記號的 \\$ 換成 $ 再判斷；沒有配對的 \\$ 保留跳脫，文字在該處分開', () => {
     expect(parse('\\$S=Y-C\\$', options)).toEqual([['$', 'S=Y-C']])
     expect(parse('\\$\\$ S=1 \\$\\$', options)).toEqual([['$$', ' S=1 ']])
-    expect(parse('價格 \\$5 到 \\$10', options)).toEqual(['價格 $5 到 $10'])
+    expect(parse('價格 \\$5 到 \\$10', options)).toEqual(['價格 ', '$5 到 ', '$10'])
+  })
+
+  it('沒有配對的 \\$ 是錢號，不配成公式（zhuang1954dev/sprout#518）', () => {
+    expect(parse(String.raw`跳脫成 \$（例如 \$S=Y-C\$`, options)).toEqual(['跳脫成 ', '$（例如 ', ['$', 'S=Y-C']])
+    expect(parse(String.raw`價格 \$5 和 \$6`, options)).toEqual(['價格 ', '$5 和 ', '$6'])
+    expect(parse(String.raw`只有一個 \$`, options)).toEqual(['只有一個 ', '$'])
+  })
+
+  it('公式內 \\ 後接標點拿掉一個 \\，後接字母不變（zhuang1954dev/sprout#520）', () => {
+    expect(parse(String.raw`\$Y\<C\$`, options)).toEqual([['$', 'Y<C']])
+    expect(parse(String.raw`\$\$ \boxed{APS=20\\%} \$\$`, options)).toEqual([['$$', ' \\boxed{APS=20\\%} ']])
+    expect(parse(String.raw`\$a\\,b\$`, options)).toEqual([['$', 'a\\,b']])
+    expect(parse(String.raw`\$\frac{1}{2}\$`, options)).toEqual([['$', '\\frac{1}{2}']])
   })
 
   it('程式碼區塊內不換，含引用中的程式碼區塊', () => {
@@ -96,6 +109,21 @@ describe('把 \\$ 當成公式記號', () => {
       { type: 'quote', children: [{ type: 'code', text: '\\$c\\$\n' }] },
       { content: { source: '$d$' } },
     ])
+  })
+})
+
+describe('resolveEscapedDollars', () => {
+  it('只換成為公式記號的 \\$，程式碼區塊內不換', () => {
+    expect(resolveEscapedDollars(String.raw`\$5 與 \$x\$`)).toBe(String.raw`\$5 與 $x$`)
+    expect(resolveEscapedDollars('```\n\\$a\\$\n```\n\\$b\\$')).toBe('```\n\\$a\\$\n```\n$b$')
+    expect(resolveEscapedDollars('\\$a\n b\\$')).toBe('\\$a\n b\\$')
+    expect(resolveEscapedDollars('\\$\\$\n\nx\\$\\$')).toBe('\\$\\$\n\nx\\$\\$')
+  })
+
+  it('很長的一行也能在短時間內完成', () => {
+    const started = performance.now()
+    resolveEscapedDollars(String.raw`\$x `.repeat(20000) + String.raw`\$\$ `.repeat(20000))
+    expect(performance.now() - started).toBeLessThan(1000)
   })
 })
 
